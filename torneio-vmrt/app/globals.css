@@ -1,4 +1,3 @@
-@import url('https://cdn-uicons.flaticon.com/2.4.2/uicons-regular-rounded/css/uicons-regular-rounded.css');
 @import url('https://cdn-uicons.flaticon.com/2.4.2/uicons-brands/css/uicons-brands.css');
 @import "tailwindcss";
 
@@ -6,55 +5,657 @@
   themes: vmrt --default;
 }
 
+/*
+  Identidade VMRT
+  - Preto e laranja das camisas, creme como papel de fundo.
+  - Laranja é sempre preenchimento com texto preto (contraste 7:1).
+  - Para texto laranja pequeno sobre o creme, use .text-brand (laranja escuro, 4.8:1).
+*/
 @plugin "daisyui/theme" {
   name: "vmrt";
   default: true;
   prefersdark: false;
   color-scheme: light;
 
-  --color-base-100: oklch(20% 0 0);
-  --color-base-200: oklch(14% 0 0);
-  --color-base-300: oklch(26% 0 0);
-  --color-base-content: oklch(100% 0 0);
+  --color-base-100: #f4efe6;
+  --color-base-200: #ebe4d7;
+  --color-base-300: #dcd2c0;
+  --color-base-content: #141414;
 
-  --color-primary: oklch(64% 0.222 41.116);
-  --color-primary-content: oklch(97% 0.014 343.198);
+  --color-primary: #ff7a00;
+  --color-primary-content: #141414;
 
-  --color-secondary: oklch(98% 0.016 73.684);
-  --color-secondary-content: oklch(55% 0.195 38.402);
+  --color-secondary: #141414;
+  --color-secondary-content: #f4efe6;
 
-  --color-accent: oklch(58% 0.233 277.117);
-  --color-accent-content: oklch(96% 0.018 272.314);
+  --color-accent: #b34700;
+  --color-accent-content: #ffffff;
 
-  --color-neutral: oklch(98% 0.001 106.423);
-  --color-neutral-content: oklch(14% 0.004 49.25);
+  --color-neutral: #141414;
+  --color-neutral-content: #f4efe6;
 
-  --color-info: oklch(68% 0.169 237.323);
-  --color-info-content: oklch(97% 0.013 236.62);
+  --color-info: #2b6cb0;
+  --color-info-content: #ffffff;
+  --color-success: #2f855a;
+  --color-success-content: #ffffff;
+  --color-warning: #ff7a00;
+  --color-warning-content: #141414;
+  --color-error: #c53030;
+  --color-error-content: #ffffff;
 
-  --color-success: oklch(69% 0.17 162.48);
-  --color-success-content: oklch(97% 0.021 166.113);
-
-  --color-warning: oklch(76% 0.188 70.08);
-  --color-warning-content: oklch(98% 0.022 95.277);
-
-  --color-error: oklch(65% 0.241 354.308);
-  --color-error-content: oklch(97% 0.014 343.198);
-
-  --radius-selector: 0.5rem;
+  --radius-selector: 2rem;
   --radius-field: 2rem;
-  --radius-box: 0.5rem;
+  --radius-box: 1.5rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
-  --border: 2px;
-  --depth: 1;
+  --border: 1.5px;
+  --depth: 0;
   --noise: 0;
+}
+
+@theme {
+  --color-paper: #fffdf9;
+  --color-sand: #ebe4d7;
+  --color-ink: #141414;
+  --color-brand: #ff7a00;
+  --color-brand-ink: #b34700;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
   font-family: var(--font-montserrat), sans-serif;
 }
 
-h1, h2, h3, .leagueSpartan {
+h1, h2, h3, h4, .display {
   font-family: var(--font-league), sans-serif;
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: var(--color-ink);
+}
+
+/* Destaque estilo faixa laranja (como os patches da camisa) */
+.mark {
+  background: linear-gradient(transparent 12%, var(--color-brand) 12%, var(--color-brand) 92%, transparent 92%);
+  padding: 0 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ===== Padrões ===== */
+
+/* Colmeia hexagonal da camisa */
+.pattern-hex {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 8.08 28 16.17v16.16L14 40.42 0 32.33V16.17zM14 0v8.08M14 40.42v8.08' fill='none' stroke='%23ff7a00' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 28px 48.5px;
+}
+
+.pattern-hex-ink {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 8.08 28 16.17v16.16L14 40.42 0 32.33V16.17zM14 0v8.08M14 40.42v8.08' fill='none' stroke='%23141414' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 28px 48.5px;
+}
+
+/* Campo de pontos */
+.pattern-dots {
+  background-image: radial-gradient(currentColor 1.6px, transparent 1.7px);
+  background-size: 18px 18px;
+}
+
+/* Hachura diagonal */
+.pattern-hatch {
+  background-image: repeating-linear-gradient(-45deg, currentColor 0 1.5px, transparent 1.5px 12px);
+}
+
+/* Desvanece o padrão de baixo para cima, como o degradê da camisa */
+.fade-up {
+  mask-image: linear-gradient(to top, black 0%, transparent 85%);
+}
+.fade-down {
+  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+}
+
+/* Faixas diagonais laterais (swoosh da camisa) */
+.swoosh {
+  clip-path: polygon(0 0, 22% 0, 100% 100%, 70% 100%);
+}
+
+/* Botão-seta circular */
+.arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.2s;
+}
+.group:hover .arrow-btn,
+.arrow-btn:hover {
+  transform: rotate(-45deg);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* =====================================================================
+   VIEW TRANSITIONS (troca de páginas)
+   O <ViewTransition> do React chama document.startViewTransition() a cada
+   navegação. Aqui só estilizamos os pseudo-elementos ::view-transition-*.
+   ===================================================================== */
+
+/* Navegações completas (ex.: abrir o site de outra aba) também animam */
+@view-transition {
+  navigation: auto;
+}
+
+/* A raiz (header/rodapé) não pisca: só o conteúdo da página anima */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Header fica parado durante a transição */
+.vt-header {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 50;
+}
+
+/* Página que sai: afunda e desbota */
+::view-transition-old(.page) {
+  animation: page-out 0.35s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+/* Página que entra: cortina arredondada que sobe, como os cards */
+::view-transition-new(.page) {
+  animation: page-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.98);
+    filter: blur(4px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+    clip-path: inset(8% 4% 0 4% round 2.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0 round 0);
+  }
+}
+
+/* "Reduzir movimento": troca de página vira um fade curto, sem deslocamento */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.page) {
+    animation: fade-out 0.2s ease both;
+  }
+  ::view-transition-new(.page) {
+    animation: fade-in 0.3s ease both;
+  }
+}
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+
+/* Elementos compartilhados entre páginas (card da edição → título do torneio) */
+::view-transition-group(.shared) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-old(.shared),
+::view-transition-new(.shared) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+/* Pílula laranja do menu desliza até o link ativo */
+::view-transition-group(nav-pill) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1); /* leve elástico */
+  z-index: 51;
+}
+
+/* =====================================================================
+   KEYFRAMES DE ENTRADA E MOVIMENTO
+   ===================================================================== */
+
+@keyframes header-solid {
+  to {
+    background-color: rgb(244 239 230 / 0.82);
+    backdrop-filter: blur(14px);
+    padding-block: 0.5rem;
+    box-shadow: 0 1px 0 rgb(20 20 20 / 0.08);
+  }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-clip {
+  from {
+    clip-path: inset(20% 10% 20% 10% round 2.5rem);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+    opacity: 1;
+  }
+}
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes parallax-out {
+  to {
+    transform: translateY(-18%) scale(0.94);
+    opacity: 0.35;
+  }
+}
+@keyframes img-drift {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+@keyframes hex-drift {
+  to { background-position: 28px 48.5px; }
+}
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(10px); }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* =====================================================================
+   NÚMEROS QUE CONTAM (@property + counter)
+   ===================================================================== */
+@property --num {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+
+.count-up {
+  --num: var(--to);
+  counter-reset: num var(--num);
+}
+.count-up::before {
+  content: counter(num);
+}
+
+@keyframes count-up {
+  from { --num: var(--from, 0); }
+  to { --num: var(--to); }
+}
+
+/* =====================================================================
+   @starting-style: dropdown e menus surgem suavemente
+   ===================================================================== */
+.dropdown-panel {
+  transition:
+    opacity 0.25s ease,
+    translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: top center;
+}
+details[open] > .dropdown-panel {
+  opacity: 1;
+  translate: -50% 0;
+  scale: 1;
+
+  @starting-style {
+    opacity: 0;
+    translate: -50% -10px;
+    scale: 0.96;
+  }
+}
+
+/* Links do menu mobile entram em cascata quando ele abre */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-item {
+    opacity: 0;
+    translate: 0 28px;
+    transition: opacity 0.3s ease, translate 0.3s ease;
+  }
+  .menu-open .menu-item {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity 0.45s ease, translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(0.15s + var(--i, 0) * 0.06s);
+  }
+}
+
+/* =====================================================================
+   FILTRO DE CONQUISTAS (só CSS: radio + :has())
+   ===================================================================== */
+.conquistas:has(#f-fll:checked) .conquista-item:not([data-comp="FLL"]),
+.conquistas:has(#f-obr:checked) .conquista-item:not([data-comp="OBR"]),
+.conquistas:has(#f-destaques:checked) .conquista-item:not([data-destaque="sim"]) {
+  display: none;
+  opacity: 0;
+}
+
+/* Mensagem quando o filtro não tem resultados */
+.conquistas:has(#f-fll:checked):not(:has([data-comp="FLL"])) .conquistas-vazio,
+.conquistas:has(#f-obr:checked):not(:has([data-comp="OBR"])) .conquistas-vazio,
+.conquistas:has(#f-destaques:checked):not(:has([data-destaque="sim"])) .conquistas-vazio {
+  display: block;
+}
+
+/* Itens que reaparecem entram suavemente (display animável) */
+@media (prefers-reduced-motion: no-preference) {
+  .conquista-item {
+    transition:
+      opacity 0.35s ease,
+      translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+      display 0.35s allow-discrete;
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 16px;
+    }
+  }
+}
+
+/* Keyframes das interações de scroll */
+@keyframes hero-shrink {
+  to {
+    transform: scale(0.9);
+    border-radius: 4rem;
+    opacity: 0.6;
+  }
+}
+@keyframes img-parallax {
+  to { transform: translateY(18%) scale(1.08); }
+}
+@keyframes word-light {
+  from { opacity: 0.15; }
+  to { opacity: 1; }
+}
+@keyframes hscroll-move {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% + 100vw)); }
+}
+@keyframes grow-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes focus-center {
+  0%, 25% { opacity: 0.25; }
+  42%, 58% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes dot-pop {
+  from {
+    transform: scale(0.4);
+    background-color: var(--color-base-300);
+  }
+  to {
+    transform: scale(1);
+    background-color: var(--color-brand);
+  }
+}
+@keyframes parallax-y {
+  from { transform: translateY(calc(var(--speed, 40) * 1px)); }
+  to { transform: translateY(calc(var(--speed, 40) * -1px)); }
+}
+@keyframes stack-in {
+  from {
+    transform: translateY(80px) rotate(-3deg) scale(0.94);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes reveal-tilt {
+  from {
+    transform: perspective(1000px) rotateX(18deg) translateY(60px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes row-light {
+  from {
+    opacity: 0.2;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes text-fill {
+  to { background-position: 0 0; }
+}
+
+/* Trilho horizontal: alinhado ao container de 80rem do site */
+.hscroll-pad {
+  padding-inline: max(1rem, calc((100vw - 80rem) / 2 + 2rem));
+}
+
+/* =====================================================================
+   ANIMAÇÕES DIRIGIDAS PELO SCROLL
+   Um script no <head> marca o <html> com:
+     .fx-native → o navegador suporta animation-timeline (Chrome, Edge, Safari 26+)
+     .fx-poly   → não suporta (Firefox, Safari antigo): components/ScrollFx.tsx
+                  calcula o progresso (--p) e controla os MESMOS @keyframes,
+                  pausados, via animation-delay negativo.
+   Com "reduzir movimento" ligado, os efeitos de entrada viram fades e os de
+   deslocamento (parallax, trilho horizontal) são desligados.
+   As faixas abaixo são geradas da mesma tabela de lib/scroll-effects.ts.
+   ===================================================================== */
+
+/* Propriedades fixas usadas pelos efeitos */
+.draw-line,
+.hero-shrink { transform-origin: 50% 0%; }
+.scroll-progress,
+.hscroll-progress { transform-origin: 0 50%; }
+.scroll-progress { transform: scaleX(0); }
+
+:is(.fx-native, .fx-poly) .text-fill {
+  background: linear-gradient(90deg, currentColor 0 50%, rgb(255 255 255 / 0.18) 50% 100%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+:is(.fx-native, .fx-poly) .text-fill .text-brand {
+  -webkit-text-fill-color: var(--color-brand);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Trilho horizontal fixo */
+  :is(.fx-native, .fx-poly) .hscroll { height: 280vh; }
+  :is(.fx-native, .fx-poly) .hscroll-sticky { position: sticky; top: 0; height: 100dvh; overflow: clip; }
+  :is(.fx-native, .fx-poly) .hscroll-track { width: max-content; }
+  .fx-native .hscroll { view-timeline: --hscroll block; }
+
+  /* --- Nativo: animation-timeline --- */
+  .fx-native .reveal { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  .fx-native .reveal-scale { animation: reveal-scale linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  .fx-native .reveal-clip { animation: reveal-clip linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+  .fx-native .reveal-left { animation: reveal-left linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  .fx-native .reveal-right { animation: reveal-right linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  .fx-native .reveal-tilt { animation: reveal-tilt linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  .fx-native .stack-card { animation: stack-in linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  .fx-native .row-light { animation: row-light linear both; animation-timeline: view(); animation-range: entry 60% cover 40%; }
+  .fx-native .scroll-word { animation: word-light linear both; animation-timeline: view(); animation-range: cover 25% cover 45%; }
+  .fx-native .focus-center { animation: focus-center linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  .fx-native .text-fill { animation: text-fill linear both; animation-timeline: view(); animation-range: entry 30% cover 55%; }
+  .fx-native .count-up { animation: count-up linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+  .fx-native .dot-pop { animation: dot-pop linear both; animation-timeline: view(); animation-range: cover 35% cover 50%; }
+  .fx-native .draw-line { animation: grow-y linear both; animation-timeline: view(); animation-range: cover 10% cover 75%; }
+  .fx-native .parallax-out { animation: parallax-out linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  .fx-native .img-drift { animation: img-drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  .fx-native .hero-shrink { animation: hero-shrink linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; }
+  .fx-native .hero-img-parallax { animation: img-parallax linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  .fx-native .parallax { animation: parallax-y linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  .fx-native .stagger > * { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry calc(var(--i, 0) * 6%) entry calc(60% + var(--i, 0) * 6%); }
+  .fx-native .hscroll-track { animation: hscroll-move linear both; animation-timeline: --hscroll; animation-range: contain 5% contain 95%; }
+  .fx-native .hscroll-progress { animation: grow-x linear both; animation-timeline: --hscroll; animation-range: contain 5% contain 95%; }
+  .fx-native .header-scroll { animation: header-solid linear both; animation-timeline: scroll(root); animation-range: 0 120px; }
+  .fx-native .scroll-progress { animation: grow-x linear both; animation-timeline: scroll(root); }
+
+  /* --- Polyfill: mesmos keyframes, pausados e posicionados por --p --- */
+  .fx-poly .reveal { animation: reveal-up 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .reveal-scale { animation: reveal-scale 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .reveal-clip { animation: reveal-clip 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .reveal-left { animation: reveal-left 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .reveal-right { animation: reveal-right 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .reveal-tilt { animation: reveal-tilt 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .stack-card { animation: stack-in 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .row-light { animation: row-light 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .scroll-word { animation: word-light 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .focus-center { animation: focus-center 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .text-fill { animation: text-fill 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .count-up { animation: count-up 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .dot-pop { animation: dot-pop 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .draw-line { animation: grow-y 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .parallax-out { animation: parallax-out 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .img-drift { animation: img-drift 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .hero-shrink { animation: hero-shrink 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .hero-img-parallax { animation: img-parallax 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .parallax { animation: parallax-y 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .stagger > * { animation: reveal-up 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .hscroll-track { animation: hscroll-move 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .hscroll-progress { animation: grow-x 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .header-scroll { animation: header-solid 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-poly .scroll-progress { animation: grow-x 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+
+  /* Animações contínuas por tempo */
+  .hex-drift { animation: hex-drift 24s linear infinite; }
+  .nudge { animation: nudge 1.6s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+  .marquee-track { animation: marquee 32s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .float { animation: float 5s ease-in-out infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Entradas viram fades; efeitos sem deslocamento continuam; o resto desliga */
+  .fx-native .reveal { animation: fade-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .fx-poly .reveal { animation: fade-in 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-native .reveal-scale { animation: fade-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .fx-poly .reveal-scale { animation: fade-in 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-native .reveal-clip { animation: fade-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .fx-poly .reveal-clip { animation: fade-in 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-native .reveal-left { animation: fade-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .fx-poly .reveal-left { animation: fade-in 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-native .reveal-right { animation: fade-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .fx-poly .reveal-right { animation: fade-in 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-native .reveal-tilt { animation: fade-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .fx-poly .reveal-tilt { animation: fade-in 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-native .stack-card { animation: fade-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .fx-poly .stack-card { animation: fade-in 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-native .row-light { animation: fade-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .fx-poly .row-light { animation: fade-in 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-native .scroll-word { animation: word-light linear both; animation-timeline: view(); animation-range: cover 25% cover 45%; }
+  .fx-poly .scroll-word { animation: word-light 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-native .focus-center { animation: focus-center linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  .fx-poly .focus-center { animation: focus-center 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-native .text-fill { animation: text-fill linear both; animation-timeline: view(); animation-range: entry 30% cover 55%; }
+  .fx-poly .text-fill { animation: text-fill 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-native .count-up { animation: count-up linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+  .fx-poly .count-up { animation: count-up 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-native .stagger > * { animation: fade-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .fx-poly .stagger > * { animation: fade-in 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .fx-native .scroll-progress { animation: grow-x linear both; animation-timeline: scroll(root); }
+  .fx-poly .scroll-progress { animation: grow-x 1s linear both paused; animation-delay: calc(var(--p, 0) * -0.999s); }
+  .hscroll-track { overflow-x: auto; scroll-snap-type: x mandatory; }
+  .hscroll-card { scroll-snap-align: start; }
+  .rise { animation-name: fade-in; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

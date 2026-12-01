@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-}
+  experimental: {
+    // Ativa o <ViewTransition> do React (View Transitions API) nas navegações
+    viewTransition: true,
+  },
+};
 
-module.exports = nextConfig
+export default nextConfig;

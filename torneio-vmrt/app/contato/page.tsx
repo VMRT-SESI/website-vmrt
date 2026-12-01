@@ -1,182 +1,118 @@
-import NavBar from "@/components/Navbar";
+import type { Metadata } from "next";
 import Image from "next/image";
+import { Mail, MapPin } from "lucide-react";
+import { contato, redes } from "@/lib/site";
+import { Eyebrow, ArrowCircle, Arches } from "@/components/ui";
 
-const canais = [
-  {
-    titulo: "E-mail",
-    texto: "vmrt4075@gmail.com",
-    href: "mailto:vmrt4075@gmail.com",
-    icon: "fi fi-rr-envelope",
-  },
-  {
-    titulo: "GitHub",
-    texto: "github.com/VMRT-SESI",
-    href: "https://github.com/VMRT-SESI",
-    icon: "fi fi-brands-github",
-  },
-];
+export const metadata: Metadata = {
+  title: "Contato",
+  description: "Fale com a equipe VMRT por e-mail ou pelas redes sociais oficiais.",
+};
 
-const redesSociais = [
-  {
-    nome: "Instagram",
-    href: "https://www.instagram.com/sesivmrt",
-    icon: "fi fi-brands-instagram",
-  },
-  {
-    nome: "Facebook",
-    href: "https://www.facebook.com/SESIVMRT/",
-    icon: "fi fi-brands-facebook",
-  },
-  {
-    nome: "TikTok",
-    href: "https://www.tiktok.com/@sesi.vmrt",
-    icon: "fi fi-brands-tik-tok",
-  },
+const motivos = [
+  "Apoiar ou patrocinar a equipe",
+  "Trazer sua equipe para o Torneio VMRT",
+  "Convidar a VMRT para um evento",
+  "Tirar dúvidas sobre robótica no SESI",
 ];
 
 export default function Contato() {
   return (
-    <div className="min-h-screen bg-base-100 text-base-content">
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <NavBar />
+    <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="flex flex-col justify-between gap-10 rounded-[2.5rem] bg-paper p-8 md:p-12">
+          <div className="rise space-y-6">
+            <Eyebrow>Contato</Eyebrow>
+            <h1 className="text-5xl font-extrabold leading-[0.95] md:text-7xl">
+              Vamos <span className="mark">conversar?</span>
+            </h1>
+            <p className="max-w-lg text-lg leading-relaxed text-ink/70">
+              A VMRT está sempre aberta a novas parcerias, equipes e ideias. Mande
+              uma mensagem que a equipe responde.
+            </p>
+          </div>
+          <ul className="stagger grid gap-2 sm:grid-cols-2">
+            {motivos.map((m) => (
+              <li key={m} className="flex items-start gap-3 rounded-2xl bg-base-100 p-4 text-sm font-medium">
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand" />
+                {m}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="relative min-h-[22rem] overflow-hidden rounded-[2.5rem]">
+          <Image src="/equipe.jpeg" alt="Integrantes da VMRT reunidos com a bandeira da equipe" fill priority sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
+        </div>
+      </section>
 
-        <main className="space-y-16 py-8 md:py-12">
-          {/* HERO */}
-          <section className="relative overflow-hidden rounded-[2rem] border border-base-300 bg-gradient-to-br from-base-200 via-base-100 to-base-200 px-6 py-10 md:px-10 md:py-14 shadow-sm">
-            <div className="pointer-events-none absolute inset-0 opacity-40">
-              <div className="absolute -top-20 -left-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
-              <div className="absolute bottom-0 right-0 h-64 w-64 rounded-full bg-secondary/20 blur-3xl" />
-            </div>
+      <section className="stagger mt-4 grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
+        {/* E-mail */}
+        <a
+          href={`mailto:${contato.email}`}
+          className="group relative isolate flex min-h-[18rem] flex-col justify-between overflow-hidden rounded-[2.5rem] bg-brand p-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink md:p-10"
+        >
+          <Arches className="absolute -bottom-10 -right-6 -z-10 w-56 text-paper" />
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white">
+            <Mail size={20} />
+          </span>
+          <div>
+            <p className="text-sm font-semibold text-ink/70">Mande um e-mail</p>
+            <p className="display mt-1 break-all text-3xl font-extrabold md:text-4xl">{contato.email}</p>
+            <span className="mt-5 inline-flex items-center gap-3 text-sm font-semibold">
+              Escrever agora <ArrowCircle tone="ink" size="sm" />
+            </span>
+          </div>
+        </a>
 
-            <div className="relative z-10 grid lg:grid-cols-[1fr_1fr] gap-10 items-center">
-              <div className="space-y-5 text-center lg:text-left">
-                <span className="inline-flex items-center rounded-full border border-base-300 bg-base-100/80 px-4 py-2 text-sm font-medium shadow-sm">
-                  Contato VMRT
-                </span>
-
-                <h1 className="text-4xl md:text-5xl xl:text-6xl font-black tracking-tight leading-[1.05]">
-                  Fale com
-                  <span className="block text-primary">a nossa equipe</span>
-                </h1>
-
-                <p className="text-lg md:text-xl text-base-content/75 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                  Quer entrar em contato com a VMRT? Seja para tirar dúvidas,
-                  acompanhar nosso trabalho, conhecer nossos projetos ou falar
-                  sobre parcerias, aqui estão os canais oficiais da equipe.
-                </p>
-              </div>
-
-              <div className="w-full">
-                <div className="overflow-hidden rounded-[1.75rem] border border-base-300 bg-base-200 shadow-2xl">
-                  <Image
-                    src="/equipe.jpeg"
-                    alt="Equipe VMRT reunida"
-                    width={900}
-                    height={600}
-                    className="h-full w-full object-cover"
-                    priority
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* CONTEÚDO */}
-          <section className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-10">
-            {/* Canais principais */}
-            <div className="rounded-[2rem] border border-base-300 bg-base-200 p-6 md:p-8 shadow-sm space-y-8">
-              <div className="space-y-3">
-                <span className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-                  Canais principais
-                </span>
-                <h2 className="text-3xl md:text-4xl font-bold">
-                  Entre em contato pelos nossos meios oficiais
-                </h2>
-                <p className="text-lg text-base-content/75 leading-relaxed">
-                  Escolha o canal que fizer mais sentido para você e fale com a
-                  equipe VMRT.
-                </p>
-              </div>
-
-              <div className="grid gap-4">
-                {canais.map((canal) => (
-                  <a
-                    key={canal.titulo}
-                    href={canal.href}
-                    target={canal.href.startsWith("http") ? "_blank" : undefined}
-                    rel={
-                      canal.href.startsWith("http")
-                        ? "noopener noreferrer"
-                        : undefined
-                    }
-                    className="group flex items-center justify-between gap-4 rounded-2xl border border-base-300 bg-base-100 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  >
-                    <div className="flex items-center gap-4 min-w-0">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                        <i className={`${canal.icon} text-xl`} />
-                      </div>
-
-                      <div className="min-w-0">
-                        <p className="text-sm font-medium uppercase tracking-wide text-base-content/60">
-                          {canal.titulo}
-                        </p>
-                        <p className="text-base md:text-lg font-semibold truncate">
-                          {canal.texto}
-                        </p>
-                      </div>
-                    </div>
-
-                    <span className="shrink-0 rounded-full border border-base-300 bg-base-200 px-3 py-1 text-xs font-medium text-base-content/70 transition-colors group-hover:border-primary/40 group-hover:text-primary">
-                      Abrir
+        {/* Redes */}
+        <div className="rounded-[2.5rem] bg-ink p-8 text-white md:p-10">
+          <p className="text-sm font-semibold text-white/60">Acompanhe nas redes</p>
+          <p className="mt-1 text-white/80">Bastidores, treinos, resultados e os robôs de cada temporada.</p>
+          <ul className="mt-6 divide-y divide-white/15 border-y border-white/15">
+            {redes.map((r) => (
+              <li key={r.nome}>
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                >
+                  <span className="flex items-center gap-4">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-white/30 transition group-hover:border-brand group-hover:bg-brand group-hover:text-ink">
+                      <i className={`${r.icon} flex text-base`} aria-hidden="true" />
                     </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Redes sociais */}
-            <div className="rounded-[2rem] border border-base-300 bg-base-200 p-6 md:p-8 shadow-sm space-y-8">
-              <div className="space-y-3">
-                <span className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-                  Redes sociais
-                </span>
-                <h2 className="text-3xl font-bold">Acompanhe a VMRT</h2>
-                <p className="text-base-content/75 leading-relaxed">
-                  Veja bastidores, projetos, torneios, registros das equipes e
-                  novidades publicadas ao longo das temporadas.
-                </p>
-              </div>
-
-              <div className="grid gap-4">
-                {redesSociais.map((rede) => (
-                  <a
-                    key={rede.nome}
-                    href={rede.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-4 rounded-2xl border border-base-300 bg-base-100 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  >
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                      <i className={`${rede.icon} text-xl`} />
-                    </div>
-
-                    <div className="flex-1">
-                      <p className="text-lg font-semibold">{rede.nome}</p>
-                      <p className="text-sm text-base-content/65">
-                        Acessar perfil oficial
-                      </p>
-                    </div>
-
-                    <span className="rounded-full border border-base-300 bg-base-200 px-3 py-1 text-xs font-medium text-base-content/70 transition-colors group-hover:border-primary/40 group-hover:text-primary">
-                      ↗
+                    <span>
+                      <span className="display block text-xl font-bold">{r.nome}</span>
+                      <span className="text-sm text-white/55">{r.usuario}</span>
                     </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </section>
-        </main>
-      </div>
-    </div>
+                  </span>
+                  <ArrowCircle tone="outline-light" size="sm" diagonal />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="reveal mt-4 flex flex-col gap-6 rounded-[2.5rem] bg-sand p-8 md:flex-row md:items-center md:justify-between md:p-10">
+        <div className="flex items-start gap-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink">
+            <MapPin size={20} />
+          </span>
+          <div>
+            <p className="display text-2xl font-extrabold">{contato.escola}</p>
+            <p className="text-ink/70">{contato.rua} • {contato.bairro}</p>
+          </div>
+        </div>
+        <a
+          href={contato.mapa}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center gap-3 self-start rounded-full border-[1.5px] border-ink py-1.5 pl-5 pr-1.5 font-semibold transition hover:bg-ink hover:text-white md:self-auto"
+        >
+          Como chegar <ArrowCircle tone="ink" size="sm" diagonal />
+        </a>
+      </section>
+    </main>
   );
 }
