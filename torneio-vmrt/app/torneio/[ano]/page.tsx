@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { CalendarDays, MapPin, Lock, Trophy, ArrowLeft, ArrowRight } from "lucide-react";
 import { edicoes, getEdicao, rotuloDisputa } from "@/lib/torneios";
 import { contato } from "@/lib/site";
-import { unstable_ViewTransition as ViewTransition } from "react";
+import { ViewTransition } from "react";
 import { Eyebrow, Pill, SectionHeader, Arches, CountUp } from "@/components/ui";
 
 type Props = { params: Promise<{ ano: string }> };

@@ -4,7 +4,7 @@ import { Trophy, Lightbulb, Handshake, HeartHandshake, Network, Cog } from "luci
 import { FOUNDED, totalPremios, tournamentYears } from "@/lib/site";
 import Conquistas from "@/components/Conquistas";
 import { edicoes } from "@/lib/torneios";
-import { unstable_ViewTransition as ViewTransition } from "react";
+import { ViewTransition } from "react";
 import { ArrowCircle, Arches, Burst, CountUp, Eyebrow, Marquee, Pill, ScrollWords, SectionHeader } from "@/components/ui";
 
 const valores = [

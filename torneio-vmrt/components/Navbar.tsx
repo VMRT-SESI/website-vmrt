@@ -16,8 +16,15 @@ export default function Navbar() {
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
   const torneioActive = pathname.startsWith("/torneio");
 
-  useEffect(() => {
+  // Fecha o menu ao trocar de rota (ajuste de estado durante a renderização,
+  // padrão recomendado pelo React em vez de setState dentro de um effect).
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
     setOpen(false);
+  }
+
+  useEffect(() => {
     dropdownRef.current?.removeAttribute("open");
   }, [pathname]);
 
